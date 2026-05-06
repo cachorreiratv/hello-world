@@ -1,0 +1,14 @@
+{
+  "name": "ecommerce-europe",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "admin"
+  ],
+  "scripts": {
+    "backend:dev": "npm run start:dev --workspace=backend",
+    "admin:dev": "npm run dev --workspace=admin",
+    "build": "npm run build --workspaces"
+  }
+}
