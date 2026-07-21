@@ -1,18 +1,2000 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="pt-BR">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-  <title>my-first-website</title>
-  <LINK href="styles.css" rel="stylesheet" type="text/css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Zoe — Planejamento de Setembro a Dezembro 2026</title>
 
+  <!-- Fontes Premium do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..800&display=swap" rel="stylesheet">
+
+  <style>
+    /*
+      =========================================
+      SISTEMA DE TEMAS & VARIÁVEIS CSS
+      =========================================
+    */
+    :root {
+      /* Tema Padrão: Papel Clássico (Acolhedor e Vintage) */
+      --bg: #F4F1EA;
+      --paper: #FAF8F5;
+      --text: #2D3748;
+      --text-muted: #718096;
+      --border: #D3CFC9;
+      --shadow: 0 4px 10px rgba(45, 55, 72, 0.05), 0 1px 3px rgba(45, 55, 72, 0.03);
+      --shadow-lg: 0 15px 40px rgba(45, 55, 72, 0.15);
+
+      /* Cores Funcionais */
+      --feriado: #C53030;
+      --feriado-bg: #FFF5F5;
+      --facultativo: #D69E2E;
+      --facultativo-bg: #FEFCBF;
+      --zoe: #234E52;
+      --zoe-bg: #E6FFFA;
+      --zoe-text: #1D4ED8;
+      --today-border: #3182CE;
+      --primary: #2B6CB0;
+      --primary-hover: #2B6CB0;
+      --secondary: #EDF2F7;
+
+      /* Categorias de Tarefa */
+      --cat-pessoal: #4A5568;
+      --cat-zoe: #319795;
+      --cat-urgente: #E53E3E;
+      --cat-lazer: #DD6B20;
+    }
+
+    /* Tema Escuro (Dark Mode) */
+    [data-theme="dark"] {
+      --bg: #1A202C;
+      --paper: #2D3748;
+      --text: #F7FAFC;
+      --text-muted: #A0AEC0;
+      --border: #4A5568;
+      --shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.4);
+
+      --feriado: #FEB2B2;
+      --feriado-bg: #9B2C2C;
+      --facultativo: #FEEBC8;
+      --facultativo-bg: #975A16;
+      --zoe: #4FD1C5;
+      --zoe-bg: #234E52;
+      --today-border: #63B3ED;
+      --primary: #4299E1;
+      --primary-hover: #63B3ED;
+      --secondary: #4A5568;
+    }
+
+    /* Tema Tons Pastel (Delicado e Moderno) */
+    [data-theme="pastel"] {
+      --bg: #F0F4F8;
+      --paper: #FFFFFF;
+      --text: #484848;
+      --text-muted: #828282;
+      --border: #E1E8ED;
+      --shadow: 0 8px 16px rgba(149, 157, 165, 0.1);
+      --shadow-lg: 0 24px 48px rgba(149, 157, 165, 0.2);
+
+      --feriado: #F43F5E;
+      --feriado-bg: #FFE4E6;
+      --facultativo: #F59E0B;
+      --facultativo-bg: #FEF3C7;
+      --zoe: #10B981;
+      --zoe-bg: #D1FAE5;
+      --today-border: #3B82F6;
+      --primary: #6366F1;
+      --primary-hover: #4F46E5;
+      --secondary: #F3F4F6;
+    }
+
+    /* Reset Geral */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.1s ease;
+    }
+
+    body {
+      background-color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 30px 20px 80px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /*
+      =========================================
+      CABEÇALHO & CONTROLES DE INTERFACE
+      =========================================
+    */
+    header.header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 25px;
+    }
+
+    .brand-section {
+      max-width: 650px;
+    }
+
+    .eyebrow {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header.header h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .sub {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Barra de Controles rápidos */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .theme-selector, .utility-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Botões Padrão */
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--paper);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow);
+    }
+
+    .btn:hover {
+      background-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFF;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      color: #FFF;
+    }
+
+    .btn-danger {
+      border-color: var(--feriado);
+      color: var(--feriado);
+    }
+
+    .btn-danger:hover {
+      background-color: var(--feriado-bg);
+    }
+
+    .theme-btn {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .theme-btn.active {
+      background-color: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /*
+      =========================================
+      BARRA DE NAVEGAÇÃO & ALTERNADORES DE VISÃO
+      =========================================
+    */
+    .navigation-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Abas de Navegação (Somente Visão Mensal) */
+    .tabs-container {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .tab-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 14px;
+      background: none;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 10px 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      position: relative;
+      top: 1px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--paper);
+      color: var(--text);
+      border-color: var(--border);
+      border-bottom-color: var(--paper);
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.02);
+      z-index: 2;
+    }
+
+    /* Botões de Alternância de Layout */
+    .layout-toggle {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      display: flex;
+      gap: 2px;
+      box-shadow: var(--shadow);
+    }
+
+    .layout-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: none;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .layout-btn.active {
+      background-color: var(--primary);
+      color: #FFF;
+    }
+
+    /* Barra de Pesquisa Integrada */
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 240px;
+      padding: 8px 12px 8px 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--paper);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      pointer-events: none;
+      color: var(--text-muted);
+    }
+
+    /*
+      =========================================
+      ÁREA DO CALENDÁRIO (GRID)
+      =========================================
+    */
+    .calendar-container {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+
+    /* Estrutura Multiview: Visão Quadrimestre */
+    .quad-view {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .quad-month-card {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .month-header {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    /* Dias da Semana (Cabeçalho da Grid) */
+    .weekday-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .weekday-header div {
+      text-align: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    /* Grid de Dias */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    /* Estilização do Dia Individual */
+    .day-cell {
+      min-height: 105px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--paper);
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+      z-index: 5;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    /* Estados de Dia Especiais */
+    .day-cell.weekend {
+      background-color: rgba(0,0,0,0.015);
+    }
+
+    .day-cell.zoe-weekend {
+      background-color: var(--zoe-bg);
+      border-color: var(--zoe);
+    }
+
+    .day-cell.feriado {
+      background-color: var(--feriado-bg);
+      border-color: var(--feriado);
+    }
+
+    .day-cell.facultativo {
+      background-color: var(--facultativo-bg);
+      border-color: var(--facultativo);
+      border-style: dashed;
+    }
+
+    /* Combinação de Feriado + Fim de semana com a Zoe */
+    .day-cell.zoe-weekend.feriado {
+      background: linear-gradient(135deg, var(--feriado-bg) 40%, var(--zoe-bg) 60%);
+    }
+
+    .day-cell.today {
+      border: 2px solid var(--today-border) !important;
+      box-shadow: inset 0 0 0 1px var(--today-border);
+    }
+
+    /* Número do Dia */
+    .day-number {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Distintivos (Badges) */
+    .day-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: #FFF;
+      width: fit-content;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+
+    .badge-zoe {
+      background-color: var(--zoe);
+    }
+
+    .badge-feriado {
+      background-color: var(--feriado);
+    }
+
+    .badge-facultativo {
+      background-color: var(--facultativo);
+      color: #553C08; /* Melhor legibilidade em amarelo */
+    }
+
+    [data-theme="dark"] .badge-facultativo {
+      color: #000;
+    }
+
+    /* Listagem de Tarefas no Dia */
+    .day-task-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: auto;
+    }
+
+    .task-chip {
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background-color: rgba(0,0,0,0.04);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border-left: 3px solid var(--text-muted);
+    }
+
+    [data-theme="dark"] .task-chip {
+      background-color: rgba(255,255,255,0.08);
+    }
+
+    .task-chip.done {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .task-chip-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .task-chip-time {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .more-tasks-label {
+      font-size: 9px;
+      font-weight: 700;
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    /*
+      =========================================
+      LEGENDA EXPLICATIVA DO CALENDÁRIO
+      =========================================
+    */
+    .legend-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .legend-color.zoe { background-color: var(--zoe-bg); border-color: var(--zoe); }
+    .legend-color.feriado { background-color: var(--feriado-bg); border-color: var(--feriado); }
+    .legend-color.facultativo { background-color: var(--facultativo-bg); border-color: var(--facultativo); border-style: dashed; }
+    .legend-color.task { background-color: rgba(0,0,0,0.04); border-color: var(--text-muted); }
+
+    /*
+      =========================================
+      PAINEL DE RESUMO DO PERÍODO (STATISTICS)
+      =========================================
+    */
+    .summary-card {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .summary-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box .number {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-box .label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* Barra de Progresso de Tarefas Completas */
+    .progress-box {
+      grid-column: span 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .progress-bar-bg {
+      background-color: var(--border);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      background-color: var(--zoe);
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease-out;
+    }
+
+    /*
+      =========================================
+      MODAL INTERATIVO (GOOGLE CALENDAR STYLE)
+      =========================================
+    */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background-color: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalSlideUp {
+      from { transform: translateY(12px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-title-area h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .modal-subtitle {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-close-modal {
+      border: none;
+      background: none;
+      font-size: 24px;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+
+    .btn-close-modal:hover {
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .day-info-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Formulários */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .form-input {
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      width: 100%;
+    }
+
+    .form-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .category-selector {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .cat-btn.selected {
+      color: #FFF;
+      border-color: transparent;
+    }
+
+    .cat-btn.selected.pessoal { background-color: var(--cat-pessoal); }
+    .cat-btn.selected.zoe { background-color: var(--cat-zoe); }
+    .cat-btn.selected.urgente { background-color: var(--cat-urgente); }
+    .cat-btn.selected.lazer { background-color: var(--cat-lazer); }
+
+    /* Listagem de Tarefas no Modal */
+    .modal-tasks-section {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .modal-tasks-section h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .task-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .task-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .task-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .task-item.completed .task-title {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .task-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .task-category-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .task-notes {
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: var(--paper);
+      border-radius: 6px;
+      padding: 6px 10px;
+      margin-top: 4px;
+      border-left: 3px solid var(--border);
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .action-icon-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    .action-icon-btn:hover {
+      color: var(--text);
+      background-color: var(--border);
+    }
+
+    .empty-tasks-placeholder {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 16px;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    /*
+      =========================================
+      MEDIA QUERIES (RESPONSIVIDADE)
+      =========================================
+    */
+    @media (max-width: 992px) {
+      .quad-view {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px 10px 60px;
+      }
+
+      header.header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .controls {
+        align-items: stretch;
+      }
+
+      .theme-selector, .utility-buttons {
+        justify-content: flex-start;
+      }
+
+      .navigation-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .day-cell {
+        min-height: 80px;
+        padding: 4px;
+      }
+
+      .day-number {
+        font-size: 12px;
+      }
+
+      .badge {
+        font-size: 8px;
+        padding: 1px 3px;
+      }
+
+      .task-chip {
+        font-size: 9px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /*
+      =========================================
+      ESTILOS DE IMPRESSÃO (PRINT OPTIMIZATION)
+      =========================================
+    */
+    @media print {
+      body {
+        background-color: #FFF !important;
+        color: #000 !important;
+        font-size: 12px;
+        padding: 0;
+      }
+
+      header.header, .controls, .navigation-bar, .modal-overlay, footer {
+        display: none !important;
+      }
+
+      .calendar-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+
+      .quad-view {
+        grid-template-columns: 1fr !important;
+        gap: 40px !important;
+      }
+
+      .quad-month-card {
+        page-break-inside: avoid;
+        border: 1px solid #000 !important;
+        margin-bottom: 20px;
+      }
+
+      .day-cell {
+        min-height: 90px !important;
+        border: 1px solid #000 !important;
+        background-color: #FFF !important;
+      }
+
+      .badge {
+        border: 1px solid #000 !important;
+        color: #000 !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
 <body>
 
-<img src="https://octodex.github.com/images/daftpunktocat-thomas.gif" id="octocat" alt="octocat-gif" />
+<div class="container">
 
-<!-- Change this code here by copy and pasting your template on line 15 -->
-<p>Welcome to your first GitHub Pages website!</p>
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="brand-section">
+      <div class="eyebrow">Planejamento Familiar • São Paulo</div>
+      <h1>Calendário Zoe · 2026</h1>
+      <p class="sub">Guia integrado com feriados da capital paulista e escala automatizada de finais de semana com a Zoe.</p>
+    </div>
+
+    <div class="controls">
+      <!-- Seletor de Temas -->
+      <div class="theme-selector">
+        <button class="btn theme-btn active" id="theme-paper-btn" onclick="setTheme('paper')">Papel 📜</button>
+        <button class="btn theme-btn" id="theme-pastel-btn" onclick="setTheme('pastel')">Pastel 🎨</button>
+        <button class="btn theme-btn" id="theme-dark-btn" onclick="setTheme('dark')">Dark 🌙</button>
+      </div>
+
+      <!-- Utilitários de Dados -->
+      <div class="utility-buttons">
+        <button class="btn" onclick="exportICS()" title="Exportar Tarefas (.ics)">
+          📤 Exportar ICS
+        </button>
+        <button class="btn" onclick="exportJSONBackup()" title="Backup de Dados (JSON)">
+          💾 Backup
+        </button>
+        <button class="btn" onclick="document.getElementById('import-file').click()" title="Restaurar Dados (JSON)">
+          📥 Restaurar
+        </button>
+        <input type="file" id="import-file" style="display: none;" accept=".json" onchange="importJSONBackup(event)">
+        <button class="btn" onclick="window.print()" title="Imprimir Calendário">
+          🖨️ Imprimir
+        </button>
+        <button class="btn btn-danger" onclick="clearAllTasks()" title="Limpar todas as tarefas salvas">
+          🗑️ Limpar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE PESQUISA E NAVEGAÇÃO -->
+  <div class="navigation-bar">
+    <!-- Abas Mensais (Só aparecem quando layout é 'mensal') -->
+    <div class="tabs-container" id="monthly-tabs">
+      <button class="tab-btn active" onclick="setMonthIndex(0)">Setembro</button>
+      <button class="tab-btn" onclick="setMonthIndex(1)">Outubro</button>
+      <button class="tab-btn" onclick="setMonthIndex(2)">Novembro</button>
+      <button class="tab-btn" onclick="setMonthIndex(3)">Dezembro</button>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+      <!-- Barra de Pesquisa de Tarefas -->
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="search-input" placeholder="Buscar nas tarefas..." oninput="handleSearch()">
+      </div>
+
+      <!-- Alternador de Layout -->
+      <div class="layout-toggle">
+        <button class="layout-btn active" id="layout-monthly-btn" onclick="setLayout('monthly')">Aba Mensal</button>
+        <button class="layout-btn" id="layout-quad-btn" onclick="setLayout('quad')">Ver os 4 Meses</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDÁRIO GRID -->
+  <main class="calendar-container" id="calendar-wrapper">
+    <!-- Será populado dinamicamente via JS -->
+  </main>
+
+  <!-- RESUMO DO PERÍODO -->
+  <section class="summary-card">
+    <h3>Resumo do Quadrimestre (Set — Dez 2026)</h3>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="number" id="stat-zoe-weekends">0</div>
+        <div class="label">Finais de Semana com Zoe</div>
+      </div>
+      <div class="stat-box">
+        <div class="number" id="stat-holidays">0</div>
+        <div class="label">Feriados Paulistas</div>
+      </div>
+      <div class="stat-box">
+        <div class="number" id="stat-total-tasks">0</div>
+        <div class="label">Tarefas Criadas</div>
+      </div>
+      <div class="stat-box progress-box">
+        <div class="progress-text">
+          <span>Progresso de Tarefas</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    Feriados oficiais segundo o calendário 2026 da Prefeitura de São Paulo. Dados de tarefas salvos de forma privada no localStorage.
+  </footer>
+
+</div>
+
+<!-- MODAL INTERATIVO DE AGENDA -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-panel">
+    <!-- Cabeçalho do Modal -->
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <h3 id="modal-date-display">25 de Setembro</h3>
+        <div class="modal-subtitle" id="modal-day-of-week">Sexta-feira</div>
+      </div>
+      <button class="btn-close-modal" onclick="closeModal()">×</button>
+    </div>
+
+    <!-- Corpo do Modal -->
+    <div class="modal-body">
+      <!-- Distintivos do dia -->
+      <div class="day-info-badges" id="modal-day-badges"></div>
+
+      <!-- Formulário de Nova Tarefa / Edição -->
+      <form id="task-form" onsubmit="handleFormSubmit(event)" style="display: flex; flex-direction: column; gap: 16px;">
+        <input type="hidden" id="edit-task-id">
+
+        <div class="form-group">
+          <label for="task-title">Título da Tarefa *</label>
+          <input type="text" id="task-title" class="form-input" placeholder="Ex: Buscar a Zoe na escola, comprar passagem..." required maxlength="140">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="task-time">Horário (Opcional)</label>
+            <input type="time" id="task-time" class="form-input">
+          </div>
+          <div class="form-group">
+            <label for="task-duration">Duração (Minutos)</label>
+            <input type="number" id="task-duration" class="form-input" min="5" max="1440" value="60">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Categoria</label>
+          <div class="category-selector" id="category-selector">
+            <button type="button" class="cat-btn selected pessoal" onclick="setFormCategory('pessoal')">Pessoal</button>
+            <button type="button" class="cat-btn zoe" onclick="setFormCategory('zoe')">Zoe</button>
+            <button type="button" class="cat-btn urgente" onclick="setFormCategory('urgente')">Urgente</button>
+            <button type="button" class="cat-btn lazer" onclick="setFormCategory('lazer')">Lazer</button>
+          </div>
+          <input type="hidden" id="task-category" value="pessoal">
+        </div>
+
+        <div class="form-group">
+          <label for="task-notes">Observações / Detalhes</label>
+          <textarea id="task-notes" class="form-input" style="resize: vertical; min-height: 70px;" placeholder="Detalhes opcionais do compromisso..."></textarea>
+        </div>
+
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;" id="save-task-btn">
+            💾 Salvar Tarefa
+          </button>
+          <button type="button" class="btn" style="flex: 1; justify-content: center;" onclick="sendToGoogleCalendar()">
+            📅 Google Calendar
+          </button>
+        </div>
+      </form>
+
+      <!-- Lista de Tarefas do Dia -->
+      <div class="modal-tasks-section">
+        <h4 id="modal-tasks-title">Tarefas Cadastradas</h4>
+        <div class="task-items-list" id="modal-task-list">
+          <!-- Populado via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT DE ALTA PERFORMANCE -->
+<script>
+  /*
+    =========================================
+    ESTRUTURA DE DADOS E CONFIGURAÇÕES
+    =========================================
+  */
+  const YEAR = 2026;
+
+  // Feriados Nacionais, Estaduais (SP) e Municipais de São Paulo
+  const HOLIDAYS = {
+    '2026-09-07': { nome: 'Independência do Brasil', tipo: 'feriado' },
+    '2026-10-12': { nome: 'Nossa Senhora Aparecida', tipo: 'feriado' },
+    '2026-10-30': { nome: 'Dia do Servidor Público (Ponto Facultativo)', tipo: 'facultativo' },
+    '2026-11-02': { nome: 'Finados', tipo: 'feriado' },
+    '2026-11-15': { nome: 'Proclamação da República', tipo: 'feriado' },
+    '2026-11-20': { nome: 'Dia da Consciência Negra', tipo: 'feriado' },
+    '2026-12-24': { nome: 'Véspera de Natal', tipo: 'facultativo' },
+    '2026-12-25': { nome: 'Natal', tipo: 'feriado' },
+    '2026-12-31': { nome: 'Véspera de Ano Novo', tipo: 'facultativo' }
+  };
+
+  // Escala Zoe - Âncora de escala: sábado 25/07/2026 é fim de semana com Zoe.
+  // Regra: Final de semana sim, final de semana não.
+  const ZOE_ANCHOR_SATURDAY = new Date(2026, 6, 25); // Julho é index 6
+
+  // Dados dos meses mapeados (Setembro, Outubro, Novembro, Dezembro)
+  const MONTHS_CONFIG = [
+    { year: 2026, month: 8, label: 'Setembro' },
+    { year: 2026, month: 9, label: 'Outubro' },
+    { year: 2026, month: 10, label: 'Novembro' },
+    { year: 2026, month: 11, label: 'Dezembro' }
+  ];
+
+  const WEEK_DAYS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+  const FULL_MONTH_NAMES = [
+    'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+  ];
+  const FULL_WEEKDAY_NAMES = [
+    'Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira',
+    'Quinta-feira', 'Sexta-feira', 'Sábado'
+  ];
+
+  /*
+    =========================================
+    ESTADO GLOBAL DO APLICATIVO
+    =========================================
+  */
+  let tasks = JSON.parse(localStorage.getItem('zoe-calendar-tasks-v2') || '[]');
+  let activeMonthIndex = 0; // 0 = Set, 1 = Out, 2 = Nov, 3 = Dez
+  let currentLayout = 'monthly'; // 'monthly' ou 'quad'
+  let currentTheme = localStorage.getItem('zoe-calendar-theme') || 'paper';
+  let selectedISO = ''; // Data ativa para modal
+  let searchQuery = '';
+
+  /*
+    =========================================
+    SISTEMA DE CORRESPONDÊNCIA DE DATAS
+    =========================================
+  */
+  const padZero = n => String(n).padStart(2, '0');
+
+  const getISODateString = d => {
+    return `${d.getFullYear()}-${padZero(d.getMonth() + 1)}-${padZero(d.getDate())}`;
+  };
+
+  const parseISO = str => {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  };
+
+  // Calcula dinamicamente se o dia pertence à escala da Zoe
+  function isZoeDay(dateObj) {
+    const day = dateObj.getDay();
+    if (day !== 0 && day !== 6) return false;
+
+    // Achar o sábado correspondente daquele final de semana
+    const sat = new Date(dateObj);
+    if (day === 0) {
+      sat.setDate(sat.getDate() - 1);
+    }
+    sat.setHours(0,0,0,0);
+
+    const diffTime = sat.getTime() - ZOE_ANCHOR_SATURDAY.getTime();
+    const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+    // Cada ciclo de alternância possui 14 dias (7 com Zoe, 7 sem)
+    const weeksAway = diffDays / 7;
+    const mod = ((weeksAway % 2) + 2) % 2;
+    return mod === 0;
+  }
+
+  /*
+    =========================================
+    INICIALIZAÇÃO & TEMA
+    =========================================
+  */
+  function init() {
+    setTheme(currentTheme);
+    renderLayout();
+    updateStats();
+  }
+
+  function setTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('zoe-calendar-theme', theme);
+
+    // Atualizar classe ativa dos botões de tema
+    document.getElementById('theme-paper-btn').classList.toggle('active', theme === 'paper');
+    document.getElementById('theme-pastel-btn').classList.toggle('active', theme === 'pastel');
+    document.getElementById('theme-dark-btn').classList.toggle('active', theme === 'dark');
+  }
+
+  function setLayout(layout) {
+    currentLayout = layout;
+
+    document.getElementById('layout-monthly-btn').classList.toggle('active', layout === 'monthly');
+    document.getElementById('layout-quad-btn').classList.toggle('active', layout === 'quad');
+
+    // Ocultar ou mostrar o menu de abas
+    document.getElementById('monthly-tabs').style.display = (layout === 'monthly') ? 'flex' : 'none';
+
+    renderLayout();
+  }
+
+  function setMonthIndex(idx) {
+    activeMonthIndex = idx;
+    const tabs = document.querySelectorAll('#monthly-tabs .tab-btn');
+    tabs.forEach((tab, i) => tab.classList.toggle('active', i === idx));
+    renderLayout();
+  }
+
+  /*
+    =========================================
+    RENDERIZADORES DE LAYOUT
+    =========================================
+  */
+  function renderLayout() {
+    const wrapper = document.getElementById('calendar-wrapper');
+    wrapper.innerHTML = '';
+
+    if (currentLayout === 'monthly') {
+      wrapper.className = 'calendar-container';
+      const mConfig = MONTHS_CONFIG[activeMonthIndex];
+      wrapper.appendChild(createMonthElement(mConfig.year, mConfig.month, mConfig.label));
+    } else {
+      wrapper.className = 'calendar-container quad-view';
+      MONTHS_CONFIG.forEach(mConfig => {
+        wrapper.appendChild(createMonthElement(mConfig.year, mConfig.month, mConfig.label, true));
+      });
+    }
+  }
+
+  function createMonthElement(year, month, label, isCompact = false) {
+    const card = document.createElement('div');
+    card.className = isCompact ? 'quad-month-card' : '';
+
+    // Título do Mês
+    const title = document.createElement('h2');
+    title.className = 'month-header';
+    title.textContent = `${label} de ${year}`;
+    card.appendChild(title);
+
+    // Cabeçalho dos Dias da Semana
+    const wdHeader = document.createElement('div');
+    wdHeader.className = 'weekday-header';
+    WEEK_DAYS.forEach(wd => {
+      const dayName = document.createElement('div');
+      dayName.textContent = wd;
+      wdHeader.appendChild(dayName);
+    });
+    card.appendChild(wdHeader);
+
+    // Grid de Dias
+    const daysGrid = document.createElement('div');
+    daysGrid.className = 'days-grid';
+
+    const firstDayIndex = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    // Inserir dias vazios do início do mês
+    for (let i = 0; i < firstDayIndex; i++) {
+      const emptyCell = document.createElement('div');
+      emptyCell.className = 'day-cell empty';
+      daysGrid.appendChild(emptyCell);
+    }
+
+    // Inserir dias reais do mês
+    const todayISO = getISODateString(new Date());
+
+    for (let d = 1; d <= totalDays; d++) {
+      const dateObj = new Date(year, month, d);
+      const isoStr = getISODateString(dateObj);
+      const isZoe = isZoeDay(dateObj);
+      const holiday = HOLIDAYS[isoStr];
+      const dayOfWeek = dateObj.getDay();
+
+      const dayCell = document.createElement('div');
+      dayCell.className = 'day-cell';
+
+      // Aplicar classes de estilização
+      if (dayOfWeek === 0 || dayOfWeek === 6) {
+        dayCell.classList.add('weekend');
+      }
+      if (isZoe) {
+        dayCell.classList.add('zoe-weekend');
+      }
+      if (holiday) {
+        dayCell.classList.add(holiday.tipo === 'feriado' ? 'feriado' : 'facultativo');
+      }
+      if (isoStr === todayISO) {
+        dayCell.classList.add('today');
+      }
+
+      // Conteúdo HTML da célula do dia
+      const numDisplay = document.createElement('div');
+      numDisplay.className = 'day-number';
+      numDisplay.textContent = d;
+      dayCell.appendChild(numDisplay);
+
+      // Adicionar Badges no Dia
+      const badgesContainer = document.createElement('div');
+      badgesContainer.className = 'day-badges';
+
+      if (isZoe) {
+        const b = document.createElement('span');
+        b.className = 'badge badge-zoe';
+        b.textContent = 'Zoe';
+        badgesContainer.appendChild(b);
+      }
+      if (holiday) {
+        const b = document.createElement('span');
+        b.className = `badge badge-${holiday.tipo}`;
+        b.textContent = holiday.nome;
+        b.title = holiday.nome;
+        badgesContainer.appendChild(b);
+      }
+      dayCell.appendChild(badgesContainer);
+
+      // Renderizar chips de tarefas deste dia específico (filtrando por busca)
+      const dayTasks = tasks.filter(t => t.date === isoStr &&
+        (searchQuery === '' ||
+         t.title.toLowerCase().includes(searchQuery) ||
+         (t.notes && t.notes.toLowerCase().includes(searchQuery)))
+      );
+
+      if (dayTasks.length > 0) {
+        const chipsContainer = document.createElement('div');
+        chipsContainer.className = 'day-task-chips';
+
+        // Exibir no máximo 2 tarefas diretamente no dia
+        const visibleTasks = dayTasks.slice(0, 2);
+        visibleTasks.forEach(task => {
+          const chip = document.createElement('div');
+          chip.className = `task-chip ${task.completed ? 'done' : ''}`;
+
+          const dot = document.createElement('span');
+          dot.className = 'task-chip-dot';
+          dot.style.backgroundColor = `var(--cat-${task.category || 'pessoal'})`;
+          chip.appendChild(dot);
+
+          if (task.time) {
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'task-chip-time';
+            timeSpan.textContent = task.time;
+            chip.appendChild(timeSpan);
+          }
+
+          const titleSpan = document.createElement('span');
+          titleSpan.textContent = task.title;
+          chip.appendChild(titleSpan);
+
+          chipsContainer.appendChild(chip);
+        });
+
+        // Indicador de mais tarefas
+        if (dayTasks.length > 2) {
+          const moreLabel = document.createElement('span');
+          moreLabel.className = 'more-tasks-label';
+          moreLabel.textContent = `+${dayTasks.length - 2} mais`;
+          chipsContainer.appendChild(moreLabel);
+        }
+
+        dayCell.appendChild(chipsContainer);
+      }
+
+      // Adicionar Event Listener para abrir o Modal de agenda
+      dayCell.addEventListener('click', () => openModal(isoStr, dateObj));
+      daysGrid.appendChild(dayCell);
+    }
+
+    card.appendChild(daysGrid);
+    return card;
+  }
+
+  /*
+    =========================================
+    LOGICA DE BUSCA INTEGRADA
+    =========================================
+  */
+  function handleSearch() {
+    searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+    renderLayout();
+  }
+
+  /*
+    =========================================
+    ESTATÍSTICAS DO PERÍODO
+    =========================================
+  */
+  function updateStats() {
+    // 1. Contar finais de semana com Zoe no período (Set a Dez 2026)
+    let zoeCount = 0;
+    // 2. Contar feriados no período
+    let holidayCount = 0;
+
+    // Geramos todas as datas do período para contabilidade precisa
+    const startDate = new Date(2026, 8, 1); // 1 Setembro
+    const endDate = new Date(2026, 11, 31); // 31 Dezembro
+
+    let current = new Date(startDate);
+    while (current <= endDate) {
+      const iso = getISODateString(current);
+      if (isZoeDay(current) && current.getDay() === 6) { // Conta apenas o sábado como representante do FDS
+        zoeCount++;
+      }
+      if (HOLIDAYS[iso]) {
+        holidayCount++;
+      }
+      current.setDate(current.getDate() + 1);
+    }
+
+    // Atualizar no DOM
+    document.getElementById('stat-zoe-weekends').textContent = zoeCount;
+    document.getElementById('stat-holidays').textContent = holidayCount;
+
+    // 3. Atualizar estatísticas de tarefas e progresso
+    const periodTasks = tasks.filter(t => {
+      const [y, m, d] = t.date.split('-').map(Number);
+      return y === 2026 && m >= 9 && m <= 12;
+    });
+
+    const totalTasks = periodTasks.length;
+    const completedTasks = periodTasks.filter(t => t.completed).length;
+    const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+    document.getElementById('stat-total-tasks').textContent = totalTasks;
+    document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+    document.getElementById('progress-bar-fill').style.width = `${progressPercent}%`;
+  }
+
+  /*
+    =========================================
+    MODAL INTERATIVO (CRUD DE TAREFAS)
+    =========================================
+  */
+  function openModal(iso, dateObj) {
+    selectedISO = iso;
+
+    // Atualizar título e legenda de dia da semana
+    document.getElementById('modal-date-display').textContent = `${dateObj.getDate()} de ${FULL_MONTH_NAMES[dateObj.getMonth()]}`;
+    document.getElementById('modal-day-of-week').textContent = FULL_WEEKDAY_NAMES[dateObj.getDay()];
+
+    // Reset do formulário de entrada
+    resetForm();
+
+    // Badges do dia no modal
+    const badgesContainer = document.getElementById('modal-day-badges');
+    badgesContainer.innerHTML = '';
+
+    if (isZoeDay(dateObj)) {
+      const b = document.createElement('span');
+      b.className = 'badge badge-zoe';
+      b.style.fontSize = '12px';
+      b.style.padding = '4px 10px';
+      b.textContent = 'Fim de semana com a Zoe 💚';
+      badgesContainer.appendChild(b);
+    }
+
+    const holiday = HOLIDAYS[iso];
+    if (holiday) {
+      const b = document.createElement('span');
+      b.className = `badge badge-${holiday.tipo}`;
+      b.style.fontSize = '12px';
+      b.style.padding = '4px 10px';
+      b.textContent = `${holiday.nome} 📌`;
+      badgesContainer.appendChild(b);
+    }
+
+    // Listar as tarefas do dia
+    renderModalTaskList();
+
+    // Exibir o Modal
+    document.getElementById('modal-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('task-title').focus(), 120);
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    selectedISO = '';
+    renderLayout();
+    updateStats();
+  }
+
+  function resetForm() {
+    document.getElementById('edit-task-id').value = '';
+    document.getElementById('task-title').value = '';
+    document.getElementById('task-time').value = '';
+    document.getElementById('task-duration').value = 60;
+    document.getElementById('task-notes').value = '';
+    setFormCategory('pessoal');
+    document.getElementById('save-task-btn').innerHTML = '💾 Salvar Tarefa';
+  }
+
+  function setFormCategory(cat) {
+    document.getElementById('task-category').value = cat;
+    const catBtns = document.querySelectorAll('#category-selector .cat-btn');
+    catBtns.forEach(btn => {
+      btn.classList.toggle('selected', btn.classList.contains(cat));
+    });
+  }
+
+  function renderModalTaskList() {
+    const listContainer = document.getElementById('modal-task-list');
+    listContainer.innerHTML = '';
+
+    // Filtrar tarefas ordenadas por horário (tarefas sem horário ficam no final)
+    const dayTasks = tasks.filter(t => t.date === selectedISO).sort((a, b) => {
+      if (!a.time) return 1;
+      if (!b.time) return -1;
+      return a.time.localeCompare(b.time);
+    });
+
+    if (dayTasks.length === 0) {
+      const p = document.createElement('div');
+      p.className = 'empty-tasks-placeholder';
+      p.textContent = 'Nenhuma tarefa cadastrada para hoje.';
+      listContainer.appendChild(p);
+      return;
+    }
+
+    dayTasks.forEach(task => {
+      const item = document.createElement('div');
+      item.className = `task-item ${task.completed ? 'completed' : ''}`;
+
+      // Checkbox
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.className = 'task-checkbox';
+      check.checked = task.completed;
+      check.addEventListener('change', () => toggleTaskCompletion(task.id));
+      item.appendChild(check);
+
+      // Conteúdo da Tarefa
+      const content = document.createElement('div');
+      content.className = 'task-content';
+
+      const title = document.createElement('div');
+      title.className = 'task-title';
+      title.textContent = task.title;
+      content.appendChild(title);
+
+      const meta = document.createElement('div');
+      meta.className = 'task-meta';
+
+      const catDot = document.createElement('span');
+      catDot.className = 'task-category-dot';
+      catDot.style.backgroundColor = `var(--cat-${task.category || 'pessoal'})`;
+      meta.appendChild(catDot);
+
+      const catText = document.createElement('span');
+      catText.textContent = task.category ? task.category.charAt(0).toUpperCase() + task.category.slice(1) : 'Pessoal';
+      meta.appendChild(catText);
+
+      if (task.time) {
+        const timeDisplay = document.createElement('span');
+        timeDisplay.textContent = `• ⏰ ${task.time} (${task.duration || 60} min)`;
+        meta.appendChild(timeDisplay);
+      }
+      content.appendChild(meta);
+
+      if (task.notes) {
+        const notes = document.createElement('div');
+        notes.className = 'task-notes';
+        notes.textContent = task.notes;
+        content.appendChild(notes);
+      }
+
+      item.appendChild(content);
+
+      // Botões de Ação (Editar e Deletar)
+      const actions = document.createElement('div');
+      actions.className = 'task-actions';
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'action-icon-btn';
+      editBtn.innerHTML = '✏️';
+      editBtn.title = 'Editar compromisso';
+      editBtn.addEventListener('click', () => loadTaskForEditing(task));
+      actions.appendChild(editBtn);
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'action-icon-btn';
+      delBtn.innerHTML = '🗑️';
+      delBtn.title = 'Excluir compromisso';
+      delBtn.addEventListener('click', () => deleteTask(task.id));
+      actions.appendChild(delBtn);
+
+      item.appendChild(actions);
+      listContainer.appendChild(item);
+    });
+  }
+
+  /*
+    =========================================
+    LOGICA DE OPERAÇÕES DE TAREFA (CRUD)
+    =========================================
+  */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const idField = document.getElementById('edit-task-id').value;
+    const title = document.getElementById('task-title').value.trim();
+    const time = document.getElementById('task-time').value;
+    const duration = parseInt(document.getElementById('task-duration').value) || 60;
+    const category = document.getElementById('task-category').value;
+    const notes = document.getElementById('task-notes').value.trim();
+
+    if (!title) return;
+
+    if (idField) {
+      // Modo Edição
+      const taskIndex = tasks.findIndex(t => t.id === parseInt(idField));
+      if (taskIndex !== -1) {
+        tasks[taskIndex].title = title;
+        tasks[taskIndex].time = time;
+        tasks[taskIndex].duration = duration;
+        tasks[taskIndex].category = category;
+        tasks[taskIndex].notes = notes;
+      }
+    } else {
+      // Modo Novo Item
+      const newTask = {
+        id: Date.now(),
+        date: selectedISO,
+        title,
+        time,
+        duration,
+        category,
+        notes,
+        completed: false
+      };
+      tasks.push(newTask);
+    }
+
+    saveTasksToLocalStorage();
+    resetForm();
+    renderModalTaskList();
+  }
+
+  function toggleTaskCompletion(id) {
+    const task = tasks.find(t => t.id === id);
+    if (task) {
+      task.completed = !task.completed;
+      saveTasksToLocalStorage();
+      renderModalTaskList();
+    }
+  }
+
+  function loadTaskForEditing(task) {
+    document.getElementById('edit-task-id').value = task.id;
+    document.getElementById('task-title').value = task.title;
+    document.getElementById('task-time').value = task.time || '';
+    document.getElementById('task-duration').value = task.duration || 60;
+    document.getElementById('task-notes').value = task.notes || '';
+    setFormCategory(task.category || 'pessoal');
+    document.getElementById('save-task-btn').innerHTML = '✏️ Confirmar Edição';
+  }
+
+  function deleteTask(id) {
+    if (confirm('Deseja realmente excluir este compromisso?')) {
+      tasks = tasks.filter(t => t.id !== id);
+      saveTasksToLocalStorage();
+      renderModalTaskList();
+    }
+  }
+
+  function clearAllTasks() {
+    if (confirm('Tem certeza de que deseja apagar absolutamente todas as tarefas e compromissos salvos? Essa ação é irreversível.')) {
+      tasks = [];
+      saveTasksToLocalStorage();
+      renderLayout();
+      updateStats();
+    }
+  }
+
+  function saveTasksToLocalStorage() {
+    localStorage.setItem('zoe-calendar-tasks-v2', JSON.stringify(tasks));
+  }
+
+  /*
+    =========================================
+    INTEGRAÇÃO COM GOOGLE CALENDAR
+    =========================================
+  */
+  function sendToGoogleCalendar() {
+    const title = document.getElementById('task-title').value.trim() || 'Compromisso Zoe';
+    const notes = document.getElementById('task-notes').value.trim();
+    const time = document.getElementById('task-time').value || '09:00';
+    const duration = parseInt(document.getElementById('task-duration').value) || 60;
+
+    const startDateTime = new Date(`${selectedISO}T${time}:00`);
+    const endDateTime = new Date(startDateTime.getTime() + duration * 60 * 1000);
+
+    // Formato do Google Calendar: YYYYMMDDTHHMMSSZ (UTC recomendado para evitar fusos locais complicados)
+    const formatGoogleDate = date => {
+      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    };
+
+    const gStart = formatGoogleDate(startDateTime);
+    const gEnd = formatGoogleDate(endDateTime);
+
+    const baseUrl = 'https://calendar.google.com/calendar/render';
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: `${gStart}/${gEnd}`,
+      details: notes,
+      sf: 'true',
+      output: 'xml'
+    });
+
+    window.open(`${baseUrl}?${params.toString()}`, '_blank');
+  }
+
+  /*
+    =========================================
+    EXPORTAÇÃO DO ARQUIVO ICS (CALENDÁRIO COMPLETO)
+    =========================================
+  */
+  function exportICS() {
+    if (tasks.length === 0) {
+      alert('Não há tarefas cadastradas para exportar!');
+      return;
+    }
+
+    const escapeICS = str => {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+    };
+
+    const formatICSDate = (date, timeStr) => {
+      const tStr = timeStr || '09:00';
+      const d = new Date(`${date}T${tStr}:00`);
+      return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    };
+
+    let icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Calendario Zoe SP//PT-BR',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH'
+    ];
+
+    tasks.forEach(t => {
+      const start = formatICSDate(t.date, t.time);
+      const duration = t.duration || 60;
+      const startObj = new Date(`${t.date}T${t.time || '09:00'}:00`);
+      const endObj = new Date(startObj.getTime() + duration * 60 * 1000);
+      const end = endObj.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+      icsContent.push(
+        'BEGIN:VEVENT',
+        `UID:${t.id}@zoecalendar.com.br`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'}`,
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `SUMMARY:${escapeICS(t.title)}`,
+        `DESCRIPTION:${escapeICS(t.notes || '')}`,
+        `CATEGORIES:${escapeICS(t.category || 'pessoal')}`,
+        'END:VEVENT'
+      );
+    });
+
+    icsContent.push('END:VCALENDAR');
+
+    const blob = new Blob([icsContent.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'Agenda_Zoe_2026.ics';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  }
+
+  /*
+    =========================================
+    SISTEMA DE BACKUP & RECUPERAÇÃO JSON
+    =========================================
+  */
+  function exportJSONBackup() {
+    if (tasks.length === 0) {
+      alert('Nenhuma tarefa disponível para backup.');
+      return;
+    }
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(tasks, null, 2));
+    const downloadAnchor = document.createElement('a');
+    downloadAnchor.setAttribute("href", dataStr);
+    downloadAnchor.setAttribute("download", "Backup_Agenda_Zoe_2026.json");
+    document.body.appendChild(downloadAnchor);
+    downloadAnchor.click();
+    downloadAnchor.remove();
+  }
+
+  function importJSONBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const importedTasks = JSON.parse(e.target.result);
+        if (Array.isArray(importedTasks)) {
+          tasks = importedTasks;
+          saveTasksToLocalStorage();
+          renderLayout();
+          updateStats();
+          alert('Backup importado com sucesso!');
+        } else {
+          alert('O arquivo de backup fornecido possui formato inválido.');
+        }
+      } catch (err) {
+        alert('Erro ao processar o arquivo de backup. Certifique-se de que é um JSON válido.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = ''; // Limpar input para re-uploads idênticos
+  }
+
+  /*
+    =========================================
+    SHORTCUTS & DETECÇÃO DE EVENTOS GLOBAIS
+    =========================================
+  */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal();
+    }
+  });
+
+  // Inicializar o Calendário
+  init();
+
+</script>
 
 </body>
 </html>
